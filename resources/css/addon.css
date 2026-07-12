@@ -1,0 +1,190 @@
+/*
+ | Mini Metrics dashboard styles.
+ |
+ | The dashboard is built from Statamic 6's native UI components (`@statamic/cms/ui`)
+ | — every section is a native `Card`, and the tables are native `Table`s. This file
+ | only covers the layout glue those components don't: the header row, the stat-tile
+ | row, panel headings, and table padding so the columns line up with the heading.
+ |
+ | Everything is scoped under `.mini-metrics`. Hairline dividers use black/white at 10%
+ | (matching the native components) so they stay visible on the card surface in both
+ | the light and dark Control Panel.
+ */
+
+.mini-metrics {
+    --mm-line: rgba(0, 0, 0, 0.1);
+    --mm-accent: var(--theme-color-ui-accent-bg, #8b5cf6);
+    --mm-link: #7c3aed; /* readable violet on light surfaces */
+    --mm-pad: 1.125rem; /* 18px — matches the CP's px-4.5 heading inset */
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: 0.75rem;
+}
+
+.dark .mini-metrics {
+    --mm-line: rgba(255, 255, 255, 0.1);
+    --mm-link: #a78bfa; /* brighter violet so it reads on the dark card */
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.mini-metrics .mm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.mini-metrics .mm-range {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+/* Fixed-width Select so the trigger doesn't jump when a longer label like
+   "Custom range" is selected. */
+.mini-metrics .mm-select-wrap {
+    width: 11rem;
+}
+
+.mini-metrics .mm-select-wrap > * {
+    width: 100%;
+}
+
+/* Custom range picker sits on its own row below the header, right-aligned,
+   so selecting "Custom range" never reflows the header. */
+.mini-metrics .mm-custom {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -0.75rem;
+}
+
+.mini-metrics .mm-daterange {
+    width: 17rem;
+}
+
+.mini-metrics .mm-daterange > * {
+    width: 100%;
+}
+
+/* Stat tiles (top of the chart card) -------------------------------------- */
+
+.mini-metrics .mm-stats {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.mini-metrics .mm-stat {
+    flex: 1 1 0;
+    min-width: 8rem;
+    padding: 1rem var(--mm-pad);
+}
+
+.mini-metrics .mm-stat + .mm-stat {
+    border-left: 1px solid var(--mm-line);
+}
+
+.mini-metrics .mm-stat-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--theme-color-gray-500, #71717a);
+    margin-bottom: 0.4rem;
+}
+
+.mini-metrics .mm-stat-value {
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Chart ------------------------------------------------------------------- */
+
+.mini-metrics .mm-stats + .mm-chart {
+    border-top: 1px solid var(--mm-line);
+}
+
+.mini-metrics .mm-chart {
+    padding: 1rem var(--mm-pad) 1.25rem;
+}
+
+/* Tame the Frappe chart's gridlines + axis labels to the CP theme so they read
+   as subtle guides (not near-white lines) in dark mode. */
+.mini-metrics .mm-chart .line-horizontal,
+.mini-metrics .mm-chart .line-vertical {
+    /* Frappe sets the stroke inline, so !important is required to retint it. */
+    stroke: var(--mm-line) !important;
+}
+
+.mini-metrics .mm-chart .chart-label,
+.mini-metrics .mm-chart text {
+    fill: var(--theme-color-gray-500, #71717a);
+}
+
+/* Panel heading + table (inside an inset Card) ---------------------------- */
+
+.mini-metrics .mm-panel-head {
+    padding: 0.75rem var(--mm-pad);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--mm-line);
+}
+
+.mini-metrics .mm-table {
+    padding: 0 var(--mm-pad) 0.5rem;
+}
+
+/* Show more / less toggle — a full-width card footer button */
+.mini-metrics .mm-showmore {
+    display: block;
+    width: calc(100% + 2 * var(--mm-pad));
+    margin: 0.25rem calc(-1 * var(--mm-pad)) -0.5rem;
+    padding: 0.7rem var(--mm-pad);
+    text-align: center;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--mm-link, #7c3aed);
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--mm-line);
+    border-radius: 0 0 var(--mm-radius, 0.75rem) var(--mm-radius, 0.75rem);
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.mini-metrics .mm-showmore:hover {
+    background-color: color-mix(in oklab, var(--mm-link) 14%, transparent);
+}
+
+/* Two-up row (referrers / browsers) --------------------------------------- */
+
+.mini-metrics .mm-two {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.mini-metrics .mm-two > * {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+@media (max-width: 700px) {
+    .mini-metrics .mm-two {
+        flex-direction: column;
+    }
+}
+
+/* Empty state ------------------------------------------------------------- */
+
+.mini-metrics .mm-empty {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: var(--theme-color-gray-500, #71717a);
+    font-size: 0.875rem;
+}

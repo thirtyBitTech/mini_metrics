@@ -1,0 +1,42 @@
+{
+    "name": "thirtybittech/mini-metrics",
+    "description": "Privacy-first, self-hosted analytics for Statamic 6, built right into the Control Panel.",
+    "license": "MIT",
+    "keywords": ["statamic", "statamic-addon", "analytics", "metrics", "privacy", "dashboard"],
+    "autoload": {
+        "psr-4": {
+            "ThirtyBitTech\\MiniMetrics\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ThirtyBitTech\\MiniMetrics\\Tests\\": "tests"
+        }
+    },
+    "require": {
+        "php": "^8.3",
+        "statamic/cms": "^6.0",
+        "jenssegers/agent": "^2.6"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "pixelfear/composer-dist-plugin": true
+        }
+    },
+    "extra": {
+        "statamic": {
+            "name": "Mini Metrics",
+            "description": "Privacy-first, self-hosted analytics built into your Control Panel."
+        },
+        "laravel": {
+            "providers": [
+                "ThirtyBitTech\\MiniMetrics\\ServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
